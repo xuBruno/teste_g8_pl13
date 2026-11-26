@@ -33,4 +33,25 @@ class SimulacaoTest {
         assertTrue(bola.getY() >= Simulacao.RAIO, "y abaixo do limite: " + bola.getY());
         assertTrue(bola.getY() <= Simulacao.ALTURA - Simulacao.RAIO, "y acima do limite: " + bola.getY());
     }
+
+    @Test
+    void rebateNaParedeDireita() {
+        
+        Bola bola = new Bola(
+            Simulacao.LARGURA - Simulacao.RAIO - 0.1, 4.0, 5.0, 0.0);                                      
+        
+        Simulacao s = new Simulacao(bola);
+        s.passo(0.1);   
+
+        Bola b = s.getBola();
+        assertTrue(b.getX() <= Simulacao.LARGURA - Simulacao.RAIO, "bola saiu pela direita: x=" + b.getX());
+        assertTrue(b.getVx() < 0, "vx devia ter invertido: vx=" + b.getVx());
+    }
+
+
+
+   
+
+
+
 }
